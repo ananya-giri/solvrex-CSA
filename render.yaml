@@ -1,1 +1,55 @@
-successfully downloaded text file (SHA: a96ab9b22d5a77e608b413545cbf7d79750c6832)
+services:
+  - type: web
+    name: csa-dashboard
+    runtime: node
+    plan: starter
+    buildCommand: "npm ci && npm --prefix client ci && npm run build && npm test"
+    startCommand: "npm start"
+    healthCheckPath: /api/health
+    disk:
+      name: csa-data
+      mountPath: /var/data/csa
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "10000"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DATA_DIR
+        value: /var/data/csa
+      - key: DATA_SOURCE
+        value: mongodb  # MongoDB is used for accounts, auth, assignments and by default work data
+      - key: WORK_DATA_SOURCE
+        value: mongodb  # set to sheets to use MongoDB for accounts + Google Sheets for applications/resumes
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: csa_dashboard
+      - key: MONGODB_SERVER_SELECTION_TIMEOUT_MS
+        value: "10000"
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: APP_BASE_URL
+        sync: false
+      - key: MAIL_MODE
+        sync: false  # set to resend or webhook in production; file mode does not deliver reset e-mails
+      - key: MAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_WEBHOOK_URL
+        sync: false
+      - key: MAIL_WEBHOOK_SECRET
+        sync: false
+      - key: NODE_VERSION
+        value: "22"
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_EMAIL
+        sync: false
+      - key: GOOGLE_PRIVATE_KEY
+        sync: false

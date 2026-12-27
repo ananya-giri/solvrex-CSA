@@ -1,1 +1,29 @@
-successfully downloaded text file (SHA: 641b84f3acbd5dccc8aeadafe6b4a798ce6b6119)
+{
+  "name": "csa-dashboard",
+  "version": "1.0.0",
+  "description": "CSA Dashboard (MERN) - role-based Client / Intern / Team Lead dashboards",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "install:all": "npm install && npm --prefix client install",
+    "create-teamlead": "node scripts/create-teamlead.js",
+    "import-users": "node scripts/import-users.js",
+    "migrate-local-to-mongodb": "node scripts/migrate-local-to-mongodb.js",
+    "check-mongodb": "node scripts/check-mongodb.js",
+    "reset-password": "node scripts/reset-password.js",
+    "check-sheet": "node scripts/check-sheet.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.10.0",
+    "mongoose": "^9.13.4"
+  }
+}
