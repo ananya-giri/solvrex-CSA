@@ -1,1 +1,8 @@
-successfully downloaded text file (SHA: 9d08112655f76513253ee0637bb39b466e8817cc)
+.git
+.env
+data
+node_modules
+test
+*.log
+client/node_modules
+client/dist

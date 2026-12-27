@@ -1,1 +1,9 @@
-successfully downloaded text file (SHA: 0f2d69f08ca88947f12af1e505601ab1ea64f740)
+node_modules/
+data/
+.env*
+!.env.example
+*.pem
+service-account*.json
+*.log
+client/node_modules/
+client/dist/
