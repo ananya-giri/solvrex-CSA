@@ -1,1 +1,31 @@
-successfully downloaded text file (SHA: 1a603e68ca711580b8a34d690e16168f7583a097)
+services:
+  mongo:
+    image: mongo:7
+    container_name: csa-mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - csa-mongo-data:/data/db
+
+  app:
+    build: .
+    container_name: csa-dashboard
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      COOKIE_SECURE: "false"
+      DATA_SOURCE: mongodb
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB: csa_dashboard
+      APP_BASE_URL: http://localhost:3000
+      APP_TIMEZONE: Asia/Kolkata
+      MAIL_MODE: file
+
+volumes:
+  csa-mongo-data:

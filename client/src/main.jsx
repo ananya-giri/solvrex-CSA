@@ -1,1 +1,11 @@
-successfully downloaded text file (SHA: 86db5077094fb278c13e112319da982fa67a91d5)
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import { UiProvider } from './ui.jsx';
+import './styles.css';
+
+createRoot(document.getElementById('root')).render(
+  <UiProvider>
+    <App />
+  </UiProvider>,
+);
