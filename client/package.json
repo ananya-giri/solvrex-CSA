@@ -1,1 +1,1 @@
-successfully downloaded text file (SHA: f41f3c6fd22e60bc1a448dfe5dc1a20324d222ba)
+{"dependencies":{"react":"^18.3.1","react-dom":"^18.3.1"},"devDependencies":{"@vitejs/plugin-react":"^4.3.4","vite":"^6.0.7"},"name":"csa-dashboard-client","private":true,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"1.0.0"}
